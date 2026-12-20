@@ -1,0 +1,186 @@
+import { useEffect, useRef } from "react";
+import { AlertTriangle, ExternalLink, FileCheck2, X } from "lucide-react";
+import type { PortfolioWork } from "../data/portfolioData";
+
+interface DetailDialogProps {
+  work: PortfolioWork | null;
+  onClose: () => void;
+}
+
+export function DetailDialog({ work, onClose }: DetailDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    if (work) {
+      if (!dlg.open) dlg.showModal();
+      window.setTimeout(() => closeBtnRef.current?.focus(), 10);
+    } else if (dlg.open) {
+      dlg.close();
+    }
+  }, [work]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onClick={(e) => {
+        const dlg = dialogRef.current;
+        if (!dlg) return;
+        const rect = dlg.getBoundingClientRect();
+        const inside =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+        if (!inside) onClose();
+      }}
+      aria-labelledby="detail-dialog-title"
+      className="m-auto w-[min(94vw,760px)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-[var(--text-primary)] shadow-2xl"
+    >
+      {work && (
+        <div className="max-h-[86vh] overflow-y-auto p-6 sm:p-8">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+            <div>
+              <div className="font-mono-tech flex flex-wrap items-center gap-2 text-xs text-[var(--accent)]">
+                <span>{work.category}</span>
+                <span>·</span>
+                <span>{work.period}</span>
+                <span>·</span>
+                <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5">{work.statusTag}</span>
+              </div>
+              <h3 id="detail-dialog-title" className="mt-2 text-2xl font-bold leading-snug">
+                {work.title}
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">{work.subtitle}</p>
+            </div>
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close case study"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <p className="mt-5 text-sm leading-relaxed text-[var(--text-primary)] sm:text-base">
+            {work.summary}
+          </p>
+
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {work.metrics.map((m) => (
+              <div
+                key={m.label}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
+              >
+                <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  {m.label}
+                </div>
+                <div className="font-mono-tech mt-1 text-lg font-bold text-[var(--accent)]">
+                  {m.value}
+                </div>
+                {m.note && <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">{m.note}</div>}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6">
+            <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[var(--text-muted)]">
+              Key Technical Contributions
+            </h4>
+            <ul className="mt-3 space-y-2.5 text-sm">
+              {work.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2.5">
+                  <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-secondary)]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {work.artifacts && work.artifacts.length > 0 && (
+            <div className="mt-6">
+              <h4 className="font-mono-tech text-xs uppercase tracking-widest text-[var(--text-muted)]">
+                Empirical Figures &amp; Experiment Artifacts
+              </h4>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {work.artifacts.map((art) => (
+                  <a
+                    key={art.src}
+                    href={art.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 transition hover:border-[var(--accent)]"
+                  >
+                    <div className="overflow-hidden rounded-lg bg-white p-1">
+                      <img
+                        src={art.src}
+                        alt={art.title}
+                        loading="lazy"
+                        className="h-40 w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div className="mt-2 text-xs font-semibold text-[var(--text-primary)]">{art.title}</div>
+                    <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">{art.caption}</div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {work.auditFinding && (
+            <div className="mt-6 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4">
+              <div className="font-mono-tech flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                <AlertTriangle className="h-4 w-4" />
+                Methodological Audit &amp; Verification Note
+              </div>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
+                {work.auditFinding}
+              </p>
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {work.stack.map((tech) => (
+              <span
+                key={tech}
+                className="font-mono-tech rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--text-muted)]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--border-subtle)] pt-5">
+            {work.doiUrl && (
+              <a
+                href={work.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition hover:opacity-90"
+              >
+                Zenodo DOI ({work.doi})
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
+            {work.githubUrl && (
+              <a
+                href={work.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--accent)]"
+              >
+                View Repository
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
