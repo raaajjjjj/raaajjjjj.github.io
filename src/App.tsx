@@ -34,6 +34,7 @@ import { MagneticButton } from "./components/MagneticButton";
 import { MirageBeliefWidget } from "./components/MirageBeliefWidget";
 import { PipelineExplorer } from "./components/PipelineExplorer";
 import { BoostTriageWidget } from "./components/BoostTriageWidget";
+import { OngoingProjectMap } from "./components/OngoingProjectMap";
 import { ResearchVisual } from "./components/ResearchVisuals";
 import { TelemetryCounter } from "./components/TelemetryCounter";
 import { ValorantStreamsSection } from "./components/ValorantStreamsSection";
@@ -56,6 +57,7 @@ import {
 const NAV_LINKS = [
   { id: "research", label: "Research" },
   { id: "belief-lab", label: "Belief Lab" },
+  { id: "project-map", label: "Project Map" },
   { id: "valorant", label: "Esports VODs" },
   { id: "projects", label: "Archive" },
   { id: "skills", label: "Skills & Edu" },
@@ -86,7 +88,7 @@ const MARQUEE_ITEMS = [
   "CTDE PPO-CLIP · 6,407 SPS",
   "ANTI-BOOST SWAP AUC 0.8587",
   "UNITY 6 + ONNX EXPORT",
-  "2 YRS COMPETITIVE VALORANT",
+  "3 YRS COMPETITIVE VALORANT",
 ];
 
 function handleSpotlightMove(e: React.PointerEvent<HTMLElement>) {
@@ -845,6 +847,10 @@ export function App() {
 
               <div className="mt-8">
                 <BoostTriageWidget />
+              </div>
+
+              <div className="mt-8">
+                <OngoingProjectMap />
               </div>
 
               <div className="mt-8">

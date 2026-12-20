@@ -104,7 +104,7 @@ export const PROFILE = {
   timeline: "Aug 2024 – Jul 2028 (Expected)",
   cgpa: "7.15 / 10.0",
   cgpaDetail: "Semesters I–IV cumulative average · 94 credits",
-  bio: "Building zero-leakage evaluation protocols, belief models under partial observability, and reinforcement learning agents. Two preprints with code on Zenodo, Rust/PyTorch pipelines, and two years of competitive Valorant.",
+  bio: "Building zero-leakage evaluation protocols, belief models under partial observability, and reinforcement learning agents. Two preprints with code on Zenodo, Rust/PyTorch pipelines, and three years of competitive Valorant.",
   availability: "Open to 2027 Research Fellowships & Applied ML / Game AI Internships",
   coursework: [
     "Mathematics for Machine Learning",
@@ -118,14 +118,14 @@ export const PROFILE = {
   ],
   honours: [
     {
-      title: "Competitive Esports (Valorant)",
+      title: "Competitive Esports (Valorant · 2024–Present)",
       detail:
-        "2-year competitive player; Lakshay Grand Fest (Poornima University) and semifinalist, Valorant Campus Cup (Jio Games).",
+        "3-year competitive player; Lakshay Grand Fest (Poornima University) and semifinalist, Valorant Campus Cup (Jio Games).",
     },
     {
-      title: "Smart India Hackathon (SIH 2026)",
+      title: "Smart India Hackathon (SIH 2026 & SIH 2025)",
       detail:
-        "Selected at the university internal round as technical lead of a 6-person team building SYNTRA.",
+        "Selected at university internal rounds in back-to-back years: Technical Lead of a 6-person team (SYNTRA, SIH 2026) and Co-Leader (SIH 2025).",
     },
     {
       title: "Kaggle × Google AI Intensive (Jan 2025)",
@@ -494,6 +494,24 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     ],
     githubUrl: "https://github.com/raaajjjjj/RAG-chatbot",
   },
+  {
+    id: "mtrix-store",
+    title: "MTRIX: 3D E-Commerce Storefront (mtrix.store)",
+    subtitle: "Early founder full-stack build hosted for ~1 year before sunsetting",
+    category: "AI Systems & LLMs",
+    period: "Nov 2025 – Jul 2026",
+    statusTag: "Retired · Hosted 1 yr",
+    summary:
+      "Built and hosted a gaming & lifestyle storefront on mtrix.store with a 3D hero showcase, Supabase auth/RLS PostgreSQL database, catalog filtering, and an admin suite for ~1 year before winding it down.",
+    stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Three.js / R3F", "Supabase"],
+    metrics: [
+      { label: "Hosted Domain", value: "mtrix.store", note: "~1 year live tenure" },
+      { label: "Backend", value: "Supabase RLS", note: "Auth, Orders & Admin CMS" },
+    ],
+    highlights: [
+      "Designed product catalog, 3D poster showcase, cart/wishlist flows, and broadcast/inventory admin dashboards in private repo MTRIX-STORE.",
+    ],
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -620,7 +638,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     id: "domain",
     step: "01",
     title: "Competitive Tactical Intuition",
-    tagline: "2 yrs competitive Valorant · Lakshay Grand Fest & Jio Games Campus Cup",
+    tagline: "3 yrs competitive Valorant (2024–Present) · Lakshay Grand Fest & Jio Games Campus Cup",
     summary:
       "Playing tactical FPS competitively exposed the real failures of matchmaking integrity and partial-information decision making—sparking concrete engineering questions instead of guesses.",
     specs: [
@@ -629,7 +647,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
       "Direct problem framing for anti-boost & belief modeling",
     ],
     metricLabel: "Competitive Tenure",
-    metricValue: "2 Years",
+    metricValue: "3 Years",
   },
   {
     id: "audit",

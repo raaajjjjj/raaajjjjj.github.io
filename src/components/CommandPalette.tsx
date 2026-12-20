@@ -41,6 +41,7 @@ export function CommandPalette({
     const navItems: PaletteItem[] = [
       { id: "nav-research", label: "Jump to Research & Preprints", group: "Navigation", action: () => jump("#research") },
       { id: "nav-lab", label: "Jump to Mirage 162-Cell HMM Lab", group: "Navigation", action: () => jump("#belief-lab") },
+      { id: "nav-map", label: "Jump to Ongoing Project Map", group: "Navigation", action: () => jump("#project-map") },
       { id: "nav-valorant", label: "Jump to Competitive Valorant VODs", group: "Navigation", action: () => jump("#valorant") },
       { id: "nav-projects", label: "Jump to Engineering & RL Projects", group: "Navigation", action: () => jump("#projects") },
       { id: "nav-cv", label: "Jump to Resume / CV Tracks", group: "Navigation", action: () => jump("#resume") },
