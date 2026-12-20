@@ -33,6 +33,7 @@ import { HeroShaderCanvas } from "./components/HeroShaderCanvas";
 import { MagneticButton } from "./components/MagneticButton";
 import { MirageBeliefWidget } from "./components/MirageBeliefWidget";
 import { PipelineExplorer } from "./components/PipelineExplorer";
+import { BoostTriageWidget } from "./components/BoostTriageWidget";
 import { ResearchVisual } from "./components/ResearchVisuals";
 import { TelemetryCounter } from "./components/TelemetryCounter";
 import { ValorantStreamsSection } from "./components/ValorantStreamsSection";
@@ -653,7 +654,7 @@ export function App() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono-tech text-[11px] font-semibold text-[var(--accent-secondary)]">
-                          ACTIVE LAB · ENV-V0.1.0
+                          PHASE-1 GATE PASS · ENV-V0.1.0
                         </span>
                         <Terminal className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
                       </div>
@@ -661,7 +662,7 @@ export function App() {
                         Mirage 2v2 Tactical POMDP + Exact HMM
                       </div>
                       <div className="font-mono-tech mt-1 text-[11px] text-[var(--text-muted)]">
-                        6,407 SPS · 162 cells · 24/24 sweep intact
+                        60.3% Camper / 78.6% Patrol · 6,407 SPS
                       </div>
                     </a>
                   </div>
@@ -841,6 +842,10 @@ export function App() {
               </div>
 
               <MirageBeliefWidget theme={theme} />
+
+              <div className="mt-8">
+                <BoostTriageWidget />
+              </div>
 
               <div className="mt-8">
                 <PipelineExplorer />

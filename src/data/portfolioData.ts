@@ -12,6 +12,24 @@ export interface WorkArtifact {
   src: string;
 }
 
+export interface EngineeringNote {
+  title: string;
+  tag: string;
+  steps: {
+    heading: string;
+    detail: string;
+    delta?: string;
+  }[];
+  takeaway: string;
+}
+
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  sublabel: string;
+  tone?: "accent" | "emerald" | "amber" | "sky";
+}
+
 export interface PortfolioWork {
   id: string;
   title: string;
@@ -24,6 +42,9 @@ export interface PortfolioWork {
   metrics: WorkMetric[];
   highlights: string[];
   auditFinding?: string;
+  engineeringNote?: EngineeringNote;
+  architectureTitle?: string;
+  architectureNodes?: ArchitectureNode[];
   artifacts?: WorkArtifact[];
   githubUrl?: string;
   doi?: string;
@@ -183,6 +204,36 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     ],
     auditFinding:
       "Retracted an earlier Lichess result (0.9619 AUC, n = 7) after discovering server-analysis availability leakage (analysis.accuracy / acpl requested disproportionately on suspected games). Re-testing un-analyzed games (n = 95) revealed negative transfer (0.6806 ROC-AUC).",
+    engineeringNote: {
+      title: "Anatomy of a 0.9619 AUC Leakage Retraction",
+      tag: "Self-Audit · Retracted Claim",
+      steps: [
+        {
+          heading: "Initial False High on Lichess",
+          detail:
+            "Early small-sample validation on Lichess accounts (n = 7 tosViolation positives) initially scored 0.9619 ROC-AUC—looking far stronger than simulated boosting trajectories.",
+          delta: "0.9619 AUC (flawed)",
+        },
+        {
+          heading: "Schema & Presence Inspection",
+          detail:
+            "Inspecting raw API responses in lichess.py revealed that analysis.accuracy and analysis.acpl were only populated when server-side engine analysis had been explicitly requested on a game.",
+        },
+        {
+          heading: "Label-Leakage Diagnosis",
+          detail:
+            "Players and fair-play reviewers disproportionately trigger Lichess server analysis on suspected cheaters—so missingness/presence of those fields leaked the moderator ban label without measuring gameplay shift.",
+        },
+        {
+          heading: "Clean Re-Test & Honest Negative Transfer",
+          detail:
+            "Stripped optional analysis fields to map strictly universal telemetry (createdAt, ratings, opening.eco, clock/pace) across 70 clean vs. 25 tosViolation accounts: UTB fell to 0.6806 ROC-AUC [0.5480, 0.8069], trailing XGBoost (0.7286) and DiscontinuityBaseline (0.7674).",
+          delta: "0.6806 AUC (cleaned)",
+        },
+      ],
+      takeaway:
+        "Published the retraction in the Zenodo technical report: stationary chess engine cheating differs structurally from mid-history human boosting handoffs.",
+    },
     githubUrl: "https://github.com/raaajjjjj/boost-triage-without-labels",
     doi: "10.5281/zenodo.25168543",
     doiUrl: "https://doi.org/10.5281/zenodo.25168543",
@@ -194,22 +245,29 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     subtitle: "Pre-registered offline tactical RL benchmark on the 162-cell de_mirage navmesh",
     category: "Game AI & RL",
     period: "Dec 2026",
-    statusTag: "Frozen env-v0.1.0 · Active",
+    statusTag: "Phase-1 Gate PASS · env-v0.1.0",
     summary:
-      "Built a vectorized 2v2 partial-observability environment using BVH+FOV masks (vis_fov[162, 12, 162]) and an exact 162-cell adjacency HMM belief filter, governed by a pre-committed GATE.md and disjoint train/tune/calib/eval configuration pools.",
+      "Built a vectorized 2v2 partial-observability environment (vis_fov[162, 12, 162], 6,407 SPS) and an exact 162-cell adjacency HMM belief filter. Passed all pre-registered GATE.md criteria across 5 seeds × 500 held-out eval episodes per bot.",
     stack: ["Python", "NumPy", "PyTorch", "Rust (awpy)", "CTDE PPO", "Exact HMM"],
     metrics: [
-      { label: "Vectorized Env SPS", value: "6,407", note: "B = 32 · auto-reset" },
-      { label: "Rush vs Camper", value: "21.09%", note: "Calibrated 15–35% window" },
-      { label: "Good Scripted WR", value: "85.75%", note: "0.000 dry-peek deaths/rd" },
-      { label: "Sensitivity Sweep", value: "24 / 24", note: "+/- 20% ordering intact" },
+      { label: "PPO-MLP (HMM)", value: "60.32%", note: "vs Camper · +53.76% over Rush" },
+      { label: "vs Patrol-and-Peek", value: "78.64%", note: "95% CI [68.04, 87.48]" },
+      { label: "Dry-Peek Deaths", value: "0.702", note: "vs 1.624 Rush (-56.8%)" },
+      { label: "PPO-Oracle Bound", value: "76.44%", note: "85.92% vs Patrol (+16.1/+7.3 pts)" },
     ],
     highlights: [
-      "Explicitly avoided reusing pretrained pro-demo BeliefGRU weights inside the toy sim to prevent domain-shift confounding; implemented an exact graph HMM baseline instead.",
-      "Enforced 4-way disjoint configuration pools (train/tune/calib/eval) with interpolation vs. extrapolation defender reaction-delay splits and an unseen aggressive-rusher test archetype.",
+      "Passed GATE.md across 5 training seeds and 20 disjoint eval configs: two-axis bootstrap 95% CIs of (PPO-MLP HMM minus Rush) sit cleanly above zero (+53.76% [+37.04, +69.44] vs Camper; +33.60% [+11.24, +55.68] vs Patrol).",
+      "Exact graph HMM reduced train-vs-eval overfitting gap (+31.01% vs +40.66% without HMM) and lifted held-out unseen aggressive-rusher robustness (53.36% vs 42.80%), though PPO-GRU (59.24%) did not outperform decayed-recency MLP at 350k steps.",
     ],
     auditFinding:
-      "Initial calibration caught blind outer-edge site cells allowing free plants; tightened plant zones to 4 exposed core cells per site and ran a full +/- 20% sensitivity + zero-sightline exploit scan before tagging env-v0.1.0.",
+      "Documented both negative findings honestly: PPO-GRU trailed decayed-recency MLP at 350k steps, and all cautious PPO policies trailed Shortest-Path Rush against unseen aggressive_rusher bots (53.36% vs 78.44%).",
+    artifacts: [
+      {
+        title: "Phase-1 Gate Held-Out Win Rates & 5-Seed Learning Curves",
+        caption: "5 seeds × 500 eval eps/seed on frozen env-v0.1.0 with two-axis seed × config 95% bootstrap CIs.",
+        src: "/artifacts/mirage_phase1_gate.png",
+      },
+    ],
     githubUrl: "https://github.com/raaajjjjj/mirage-tactical-pomdp",
     featured: true,
   },
@@ -233,6 +291,38 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     ],
     auditFinding:
       "Documented 6 statistical flaws in my own early analysis: the Samuelson ceiling (sqrt(n-1) ≈ 20.83σ), volume-vs-synchrony confounding reversing >=65% down to 27.4%, and the 3-round disjoint-lobbies fallacy.",
+    engineeringNote: {
+      title: "6 Audited Simulation Flaws & The 65% → 27.4% Reversal",
+      tag: "Self-Audit · Statistical Corrections",
+      steps: [
+        {
+          heading: "Samuelson Inequality Ceiling (Bug 1)",
+          detail:
+            "Computing np.std(off_diag) across all 435 player pairs (including the wintrader pair) capped every outlier below sqrt(434) ≈ 20.8326σ purely by array dimension—turning an algebraic identity into an apparent 20.64σ detection claim.",
+          delta: "Z_max = sqrt(n - 1)",
+        },
+        {
+          heading: "Volume vs. Synchrony Confounding (Bug 2)",
+          detail:
+            "Evaluating collusion fraction alpha against a fixed k >= 55 threshold caused alpha = 40% runs (~34 total cancels) to hit 0% power mechanically, falsely claiming colluders needed >= 65% coordination.",
+          delta: "65% → 27.4% (50% power)",
+        },
+        {
+          heading: "Controlled-Marginal Power Fix",
+          detail:
+            "Holding marginal cancel volume constant (C = 90 across 200 rounds) against the 99th percentile temporal shuffle null (k > 48) proved 50% power at alpha ≈ 27.4% and 80% power at alpha ≈ 32.8% (power_analysis_v2.py).",
+          delta: "80% power @ 32.8%",
+        },
+        {
+          heading: "Disjoint Lobbies & DES Wait Fix (Bugs 3–5)",
+          detail:
+            "Replaced a 1-anchor sort bug, an invented 1.5x delay constant, and the 3×9/29 = 93.1% no-repeat fallacy (true overlap expectation 1 - (20/29)^3 = 67.2%) with a discrete-event simulation showing emergent queue waits from 0.6 min to 14.8 min (>60 min max).",
+          delta: "93.1% → 67.2%",
+        },
+      ],
+      takeaway:
+        "Auditing your own early numbers is where real research begins: never publish a dramatic threshold before verifying null marginals and array algebra.",
+    },
     artifacts: [
       {
         title: "Detection Power vs. Coordinated Fraction (Controlled Marginals)",
@@ -306,6 +396,33 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     highlights: [
       "Engineered a deterministic policy gate requiring multi-signal corroboration before escalating alerts, paired with a zero-warning critical bypass.",
     ],
+    architectureTitle: "SYNTRA · 5-Agent Hazard Triage Pipeline",
+    architectureNodes: [
+      {
+        id: "ingest",
+        label: "Multi-Signal Regional Telemetry",
+        sublabel: "Rainfall, terrain & sensor signals scoped for North East India corridors",
+        tone: "sky",
+      },
+      {
+        id: "agents",
+        label: "5-Agent XGBoost Scoring Layer",
+        sublabel: "Specialized risk-scoring workers producing calibrated hazard signals",
+        tone: "emerald",
+      },
+      {
+        id: "fastapi",
+        label: "FastAPI Triage & Aggregation Backend",
+        sublabel: "Async orchestrator led across a 6-person Smart India Hackathon team",
+        tone: "accent",
+      },
+      {
+        id: "gate",
+        label: "Deterministic Corroboration Policy Gate",
+        sublabel: "Requires multi-signal agreement for alerts + zero-warning critical bypass",
+        tone: "amber",
+      },
+    ],
   },
   {
     id: "hansida",
@@ -323,6 +440,39 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     ],
     highlights: [
       "Routed specialized commands (/research, /plan, /build, /calc, voice transcription) across Gemini, Groq Llama/OSS, and Whisper models with per-user rate limiting.",
+    ],
+    architectureTitle: "Hansida · Live WhatsApp Cloud & Dual-LLM Architecture",
+    architectureNodes: [
+      {
+        id: "meta",
+        label: "Meta WhatsApp Cloud Webhook (/webhook)",
+        sublabel: "X-Hub-Signature-256 HMAC verification · immediate 200 OK · asyncio background tasks",
+        tone: "sky",
+      },
+      {
+        id: "guard",
+        label: "Sliding-Window Rate Limiter & SQLite State",
+        sublabel: "Per-phone rate cap · msg_id deduplication · persistent /plan & /tasks checklists",
+        tone: "amber",
+      },
+      {
+        id: "ingest",
+        label: "Multi-Format & Voice Ingestion",
+        sublabel: "PDF (Tesseract OCR fallback), DOCX/PPTX/CSV/XLSX + Groq Whisper voice transcription",
+        tone: "emerald",
+      },
+      {
+        id: "rag",
+        label: "ONNX ChromaDB Vector Store & Live Search",
+        sublabel: "all-MiniLM-L6-v2 citation-grounded RAG ([Excerpt #N]) + live arXiv / OpenAlex / Wikipedia",
+        tone: "accent",
+      },
+      {
+        id: "router",
+        label: "Per-Task LLM Router (TASK_ROUTES)",
+        sublabel: "Priority fallback chains across Groq openai/gpt-oss-120b, Gemini 3.6-flash & 3.5-flash-lite",
+        tone: "sky",
+      },
     ],
     githubUrl: "https://github.com/raaajjjjj/Hansida",
   },
@@ -515,15 +665,15 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     id: "policy",
     step: "04",
     title: "Pre-Registered RL Policies",
-    tagline: "CTDE PPO-Clip · Frozen env-v0.1.0 & Unity ML-Agents",
+    tagline: "CTDE PPO-Clip · Phase-1 Gate PASS on env-v0.1.0",
     summary:
-      "Policies train against disjoint scenario pools locked by GATE.md and ENV_SPEC.md, with masked discrete movement/hold/peek actions and sensitivity-tested duel mechanics.",
+      "Trained CTDE PPO policies on 24 train configs and passed GATE.md across 5 seeds × 500 held-out eval episodes (PPO-MLP HMM 60.32% vs Camper, 78.64% vs Patrol, -56.8% dry-peek deaths vs Rush; PPO-Oracle 76.44% / 85.92%).",
     specs: [
-      "6,407 SPS vectorized 2v2 simulation (B = 32)",
-      "4-way disjoint train/tune/calib/eval configuration pools",
-      "24/24 (+/- 20%) sensitivity ordering & exploit scans",
+      "PPO-MLP (HMM): +53.76% [37.0, 69.4] over Rush vs Camper",
+      "PPO-Oracle upper bound: 76.44% Camper / 85.92% Patrol",
+      "Honest negative report: GRU tied MLP & Rush beat PPO vs aggressive rusher",
     ],
-    metricLabel: "Vectorized Env SPS",
-    metricValue: "6,407",
+    metricLabel: "Phase-1 Gate Camper WR",
+    metricValue: "60.32%",
   },
 ];

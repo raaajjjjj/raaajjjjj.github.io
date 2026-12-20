@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { AlertTriangle, ExternalLink, FileCheck2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle, ArrowDown, ArrowRight, ExternalLink, FileCheck2, GitBranch, Layers, X } from "lucide-react";
 import type { PortfolioWork } from "../data/portfolioData";
 
 interface DetailDialogProps {
@@ -10,6 +10,11 @@ interface DetailDialogProps {
 export function DetailDialog({ work, onClose }: DetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [activeTab, setActiveTab] = useState<"overview" | "notes">("overview");
+
+  useEffect(() => {
+    setActiveTab("overview");
+  }, [work?.id]);
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -67,9 +72,125 @@ export function DetailDialog({ work, onClose }: DetailDialogProps) {
             </button>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[var(--text-primary)] sm:text-base">
-            {work.summary}
-          </p>
+          {(work.engineeringNote || work.architectureNodes) && (
+            <div className="mt-4 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-3">
+              <button
+                type="button"
+                onClick={() => setActiveTab("overview")}
+                className={`font-mono-tech inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  activeTab === "overview"
+                    ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <FileCheck2 className="h-3.5 w-3.5" />
+                Case Study Overview
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("notes")}
+                className={`font-mono-tech inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  activeTab === "notes"
+                    ? "bg-[var(--accent-secondary)] text-slate-950"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {work.engineeringNote ? <GitBranch className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
+                {work.engineeringNote ? "Engineering Post-Mortem" : "System Architecture"}
+              </button>
+            </div>
+          )}
+
+          {activeTab === "notes" && (work.engineeringNote || work.architectureNodes) ? (
+            <div className="mt-5 space-y-5">
+              {work.engineeringNote && (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-lg font-bold">{work.engineeringNote.title}</h4>
+                    <span className="font-mono-tech rounded-full border border-rose-400/40 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-400">
+                      {work.engineeringNote.tag}
+                    </span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {work.engineeringNote.steps.map((step, idx) => (
+                      <div
+                        key={step.heading}
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono-tech text-xs font-bold text-[var(--accent)]">
+                            0{idx + 1} · {step.heading}
+                          </span>
+                          {step.delta && (
+                            <span className="font-mono-tech rounded bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-semibold text-amber-400">
+                              {step.delta}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                          {step.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="rounded-xl border border-[var(--accent-secondary)]/35 bg-[var(--accent-secondary)]/10 p-3.5 text-sm">
+                    <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
+                      Key Lesson ·{" "}
+                    </span>
+                    {work.engineeringNote.takeaway}
+                  </div>
+                </div>
+              )}
+
+              {work.architectureNodes && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-lg font-bold">
+                      {work.architectureTitle ?? "System Architecture Flow"}
+                    </h4>
+                    <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                      VERIFIED PIPELINE TOPOLOGY
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-2.5">
+                    {work.architectureNodes.map((node, idx) => {
+                      const toneMap: Record<string, string> = {
+                        accent: "border-[var(--accent)]/45 bg-[var(--accent-soft)]",
+                        emerald: "border-emerald-400/40 bg-emerald-500/10",
+                        amber: "border-amber-400/40 bg-amber-500/10",
+                        sky: "border-sky-400/40 bg-sky-500/10",
+                      };
+                      const boxStyle = toneMap[node.tone ?? "accent"];
+                      return (
+                        <div key={node.id} className="flex flex-col items-stretch gap-2">
+                          <div className={`rounded-xl border p-3.5 ${boxStyle}`}>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-sm font-bold text-[var(--text-primary)]">
+                                {idx + 1}. {node.label}
+                              </span>
+                              <ArrowRight className="hidden h-3.5 w-3.5 text-[var(--text-muted)] sm:block" />
+                            </div>
+                            <div className="font-mono-tech mt-1 text-xs text-[var(--text-muted)]">
+                              {node.sublabel}
+                            </div>
+                          </div>
+                          {idx < (work.architectureNodes?.length ?? 0) - 1 && (
+                            <div className="flex justify-center text-[var(--text-muted)]">
+                              <ArrowDown className="h-4 w-4" />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <p className="mt-5 text-sm leading-relaxed text-[var(--text-primary)] sm:text-base">
+                {work.summary}
+              </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {work.metrics.map((m) => (
@@ -142,6 +263,8 @@ export function DetailDialog({ work, onClose }: DetailDialogProps) {
                 {work.auditFinding}
               </p>
             </div>
+          )}
+            </>
           )}
 
           <div className="mt-6 flex flex-wrap gap-2">

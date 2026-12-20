@@ -569,7 +569,10 @@ export function MirageBeliefWidget({ theme }: MirageBeliefWidgetProps) {
           </div>
 
           <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs text-[var(--text-muted)]">
-            <strong className="text-[var(--text-primary)]">Paper Benchmark:</strong> Trained neural belief models on 789k pro frames (<span className="font-mono-tech">NLL 3.66</span>, <span className="font-mono-tech">ECE 0.0007</span>); built this exact graph HMM as the classical baseline for the offline 2v2 POMDP.
+            <strong className="text-[var(--text-primary)]">Gate PASS (5 Seeds):</strong>{" "}
+            <span className="font-mono-tech text-[var(--accent-secondary)]">PPO-MLP HMM 60.3% / 78.6%</span>{" "}
+            (vs Rush <span className="font-mono-tech">6.6% / 45.0%</span>; Oracle{" "}
+            <span className="font-mono-tech">76.4% / 85.9%</span>), matching pro-demo belief NLL <span className="font-mono-tech">3.66</span> / ECE <span className="font-mono-tech">0.0007</span>.
           </div>
         </div>
       </div>

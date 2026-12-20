@@ -155,27 +155,37 @@ export function ResearchVisual({ workId }: ResearchVisualProps) {
   }
 
   if (workId === "mirage-pomdp") {
-    // Exact values from outputs/calibration_protocol.json (env-v0.1.0, calib_configs)
+    // Exact values from outputs/phase1_gate_report.json (env-v0.1.0, 5 eval_seeds × 500 eps)
     const rows = [
-      { label: "Random-Valid", camper: 1.0, patrol: 0.41, color: "#64748b" },
-      { label: "Shortest Rush", camper: 21.09, patrol: 36.9, color: "#f59e0b" },
-      { label: "Good Scripted", camper: 85.75, patrol: 74.88, color: "#10b981" },
-      { label: "Oracle Ceiling", camper: 96.51, patrol: 93.18, color: "#38bdf8" },
+      { label: "Random-Valid", camper: 0.36, patrol: 0.96, color: "#64748b" },
+      { label: "Shortest Rush", camper: 6.56, patrol: 45.04, color: "#f59e0b" },
+      { label: "MLP (No HMM)", camper: 56.64, patrol: 79.12, color: "#d97706" },
+      { label: "GRU (HMM)", camper: 59.24, patrol: 76.84, color: "#8b5cf6" },
+      { label: "MLP (HMM)", camper: 60.32, patrol: 78.64, color: "#10b981" },
+      { label: "PPO-Oracle", camper: 76.44, patrol: 85.92, color: "#38bdf8" },
     ];
     return (
       <div
         ref={ref}
-        className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
+        className="mt-4 space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
       >
-        <div className="mb-2 flex items-center justify-between font-mono-tech text-[10px] text-[var(--text-muted)]">
-          <span>ENV-V0.1.0 CALIBRATION (200 EPS × 5 SEEDS)</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] text-[var(--text-muted)]">
+          <span>PHASE-1 GATE PASS · HELD-OUT EVAL (5 SEEDS × 500 EPS)</span>
           <span className="text-[var(--accent-secondary)]">Camper / Patrol WR</span>
         </div>
-        <div className="space-y-2">
+        <div className="overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white p-1.5">
+          <img
+            src="/artifacts/mirage_phase1_gate.png"
+            alt="Mirage 2v2 POMDP Phase-1 Gate held-out win rates and 5-seed learning curves"
+            loading="lazy"
+            className="h-44 w-full object-contain"
+          />
+        </div>
+        <div className="space-y-1.5">
           {rows.map((r) => (
-            <div key={r.label} className="grid grid-cols-[95px_1fr_76px] items-center gap-2 font-mono-tech text-[10px]">
+            <div key={r.label} className="grid grid-cols-[95px_1fr_82px] items-center gap-2 font-mono-tech text-[10px]">
               <span className="truncate text-[var(--text-muted)]">{r.label}</span>
-              <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-surface)]">
+              <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-surface)]">
                 <div
                   className="h-full rounded-full transition-all duration-1000 ease-out"
                   style={{
