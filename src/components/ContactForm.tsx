@@ -132,18 +132,24 @@ export function ContactForm({ onToast }: ContactFormProps) {
 
             <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
               <div className="min-w-0">
-                <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Phone</div>
-                <span className="font-mono-tech block truncate text-sm font-medium">
-                  {PROFILE.phone}
-                </span>
+                <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">GitHub &amp; Profiles</div>
+                <div className="font-mono-tech flex flex-wrap items-center gap-2 text-sm font-medium">
+                  <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)]">
+                    github.com/raaajjjjj
+                  </a>
+                  <span className="text-[var(--text-muted)]">·</span>
+                  <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)]">
+                    LinkedIn
+                  </a>
+                </div>
               </div>
               <button
                 type="button"
-                onClick={() => copyText("Phone", PROFILE.phone)}
-                aria-label="Copy phone number"
+                onClick={() => copyText("GitHub", PROFILE.github)}
+                aria-label="Copy GitHub URL"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)]"
               >
-                {copiedField === "Phone" ? <Check className="h-4 w-4 text-[var(--accent-secondary)]" /> : <Copy className="h-4 w-4" />}
+                {copiedField === "GitHub" ? <Check className="h-4 w-4 text-[var(--accent-secondary)]" /> : <Copy className="h-4 w-4" />}
               </button>
             </div>
           </div>

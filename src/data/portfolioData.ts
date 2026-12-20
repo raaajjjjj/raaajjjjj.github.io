@@ -96,7 +96,6 @@ export const PROFILE = {
   role: "AI & Data Science Undergraduate · Game AI, RL & ML Evaluation",
   location: "Jaipur, India",
   email: "raj00.mkv@gmail.com",
-  phone: "(+91) 6205633069",
   github: "https://github.com/raaajjjjj",
   linkedin: "https://www.linkedin.com/in/raaajjjjj",
   degree: "B.Tech CSE (AI & Data Science)",
