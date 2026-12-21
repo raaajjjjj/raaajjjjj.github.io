@@ -124,7 +124,7 @@ export const PROFILE = {
     {
       title: "Smart India Hackathon (SIH 2026 & SIH 2025)",
       detail:
-        "Selected at university internal rounds in back-to-back years: Technical Lead of a 6-person team (SYNTRA, SIH 2026) and Co-Leader (SIH 2025).",
+        "Selected at university internal rounds in back-to-back years: Team Leader of SYNTRA (Team ID: SIH 1074, Problem ID: SIH26001) in SIH 2026, and Co-Leader in SIH 2025.",
     },
     {
       title: "Kaggle × Google AI Intensive (Jan 2025)",
@@ -384,13 +384,13 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     subtitle: "Multi-agent XGBoost + FastAPI hazard triage with deterministic safety gate",
     category: "AI Systems & LLMs",
     period: "Sep 2026",
-    statusTag: "SIH 2026 Selected",
+    statusTag: "SIH 2026 · Team SIH 1074",
     summary:
-      "Led a 6-person team building a 5-agent XGBoost and FastAPI landslide early-warning backend tailored for North East India.",
+      "Led a 6-person team (Team ID: SIH 1074, Problem ID: SIH26001) building a 5-agent XGBoost and FastAPI landslide early-warning backend tailored for North East India.",
     stack: ["Python", "XGBoost", "FastAPI", "Multi-Agent Architecture"],
     metrics: [
-      { label: "Team & Scope", value: "6-Person Lead", note: "5-agent pipeline" },
-      { label: "Milestone", value: "SIH 2026", note: "University round selected" },
+      { label: "Team & Scope", value: "6-Person Lead", note: "Team ID: SIH 1074" },
+      { label: "Official Entry", value: "SIH26001", note: "University round selected (#40)" },
     ],
     highlights: [
       "Engineered a deterministic policy gate requiring multi-signal corroboration before escalating alerts, paired with a zero-warning critical bypass.",
