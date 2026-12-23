@@ -8,6 +8,7 @@ export function ResearchVisual({ workId }: ResearchVisualProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [cs2Tab, setCs2Tab] = useState<"calibration" | "heatmap">("calibration");
+  const [mirageTab, setMirageTab] = useState<"phase2" | "phase1">("phase2");
   const [queueTab, setQueueTab] = useState<"power" | "sim">("power");
 
   useEffect(() => {
@@ -155,28 +156,72 @@ export function ResearchVisual({ workId }: ResearchVisualProps) {
   }
 
   if (workId === "mirage-pomdp") {
-    // Exact values from outputs/phase1_gate_report.json (env-v0.1.0, 5 eval_seeds × 500 eps)
-    const rows = [
-      { label: "Random-Valid", camper: 0.36, patrol: 0.96, color: "#64748b" },
-      { label: "Shortest Rush", camper: 6.56, patrol: 45.04, color: "#f59e0b" },
-      { label: "MLP (No HMM)", camper: 56.64, patrol: 79.12, color: "#d97706" },
-      { label: "GRU (HMM)", camper: 59.24, patrol: 76.84, color: "#8b5cf6" },
-      { label: "MLP (HMM)", camper: 60.32, patrol: 78.64, color: "#10b981" },
-      { label: "PPO-Oracle", camper: 76.44, patrol: 85.92, color: "#38bdf8" },
+    // Exact values from outputs/phase2_league_report.json (env-v0.2.1) & phase1_gate_report.json (env-v0.1.0)
+    const phase1Rows = [
+      { label: "Random-Valid", a: 0.36, b: 0.96, color: "#64748b" },
+      { label: "Shortest Rush", a: 6.56, b: 45.04, color: "#f59e0b" },
+      { label: "MLP (No HMM)", a: 56.64, b: 79.12, color: "#d97706" },
+      { label: "GRU (HMM)", a: 59.24, b: 76.84, color: "#8b5cf6" },
+      { label: "MLP (HMM)", a: 60.32, b: 78.64, color: "#10b981" },
+      { label: "PPO-Oracle", a: 76.44, b: 85.92, color: "#38bdf8" },
     ];
+    const phase2Rows = [
+      { label: "Random-Valid", a: 0.1, b: 0.4, color: "#64748b" },
+      { label: "Shortest Rush", a: 3.5, b: 44.0, color: "#f59e0b" },
+      { label: "PPO-Atk Gen0", a: 51.0, b: 72.7, color: "#8b5cf6" },
+      { label: "Good Scripted", a: 62.8, b: 65.2, color: "#38bdf8" },
+      { label: "PPO-Atk Gen2", a: 79.0, b: 92.5, color: "#10b981" },
+      { label: "Gen2 vs Def3", a: 81.8, b: 92.5, color: "#fb7185" },
+    ];
+    const rows = mirageTab === "phase2" ? phase2Rows : phase1Rows;
     return (
       <div
         ref={ref}
         className="mt-4 space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] text-[var(--text-muted)]">
-          <span>PHASE-1 GATE PASS · HELD-OUT EVAL (5 SEEDS × 500 EPS)</span>
-          <span className="text-[var(--accent-secondary)]">Camper / Patrol WR</span>
+          <span>
+            {mirageTab === "phase2"
+              ? "PHASE-2 LEAGUE · v0.2.1 (5 SEEDS × 500 EPS)"
+              : "PHASE-1 GATE PASS · v0.1.0 (5 SEEDS × 500 EPS)"}
+          </span>
+          <div className="flex gap-1">
+            <button
+              type="button"
+              onClick={() => setMirageTab("phase2")}
+              className={`rounded px-2 py-0.5 transition ${
+                mirageTab === "phase2"
+                  ? "bg-[var(--accent)] font-semibold text-[var(--accent-contrast)]"
+                  : "bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              Phase-2 v0.2.1
+            </button>
+            <button
+              type="button"
+              onClick={() => setMirageTab("phase1")}
+              className={`rounded px-2 py-0.5 transition ${
+                mirageTab === "phase1"
+                  ? "bg-[var(--accent)] font-semibold text-[var(--accent-contrast)]"
+                  : "bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              Phase-1 v0.1.0
+            </button>
+          </div>
         </div>
         <div className="overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white p-1.5">
           <img
-            src="/artifacts/mirage_phase1_gate.png"
-            alt="Mirage 2v2 POMDP Phase-1 Gate held-out win rates and 5-seed learning curves"
+            src={
+              mirageTab === "phase2"
+                ? "/artifacts/mirage_phase2_league.png"
+                : "/artifacts/mirage_phase1_gate.png"
+            }
+            alt={
+              mirageTab === "phase2"
+                ? "Mirage 2v2 POMDP Phase-2 v0.2.1 round-robin league win matrix"
+                : "Mirage 2v2 POMDP Phase-1 Gate held-out win rates and 5-seed learning curves"
+            }
             loading="lazy"
             className="h-44 w-full object-contain"
           />
@@ -189,13 +234,15 @@ export function ResearchVisual({ workId }: ResearchVisualProps) {
                 <div
                   className="h-full rounded-full transition-all duration-1000 ease-out"
                   style={{
-                    width: visible ? `${r.camper}%` : "0%",
+                    width: visible ? `${r.a}%` : "0%",
                     backgroundColor: r.color,
                   }}
                 />
               </div>
               <span className="text-right font-semibold">
-                {r.camper.toFixed(1)}% / {r.patrol.toFixed(1)}%
+                {mirageTab === "phase2" && r.label === "Gen2 vs Def3"
+                  ? `81.8% vs Def3`
+                  : `${r.a.toFixed(1)}% / ${r.b.toFixed(1)}%`}
               </span>
             </div>
           ))}

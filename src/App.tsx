@@ -787,6 +787,17 @@ export function App() {
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
                       <div className="flex flex-wrap gap-2">
+                        {item.demoUrl && (
+                          <a
+                            href={item.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--accent-secondary-soft)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-secondary)] hover:underline"
+                          >
+                            {item.demoLabel ?? "Live Demo"}
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                         {item.doiUrl && (
                           <a
                             href={item.doiUrl}

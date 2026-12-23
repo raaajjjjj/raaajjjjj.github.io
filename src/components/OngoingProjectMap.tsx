@@ -44,17 +44,17 @@ const MIRAGE_PHASES: RoadmapPhase[] = [
   {
     id: "phase-2",
     phase: "PHASE 02",
-    title: "Self-Play, Defender Bomb Defusal & In-Sim Belief Training",
+    title: "env-v0.2.1 Defuse/Retake League & Interactive Radar",
     status: "ONGOING NEXT",
     tone: "accent",
     summary:
-      "Extending the 2v2 round loop beyond plant-only episodes to asymmetric attacker-vs-defender objectives, league/self-play stabilization, and training a learned BeliefMLP/GRU strictly inside simulated episodes (no pro-demo domain shift).",
+      "Froze env-v0.2.1 (fuse=16, defuse=5, halfway checkpoint), trained anchored Gen0-Gen3 self-play league, shipped a zero-dependency Mirage Radar web viewer, and reported honest Phase-2 PASS: False against Good Scripted.",
     bullets: [
-      "Add CT-side retake / defuse timer and utility-smoke occlusion state transitions.",
-      "Benchmark in-sim learned belief encoders against the exact 162-cell HMM filter using matched NLL & ECE diagnostics.",
-      "Evaluate policy robustness when opposing policies adapt away from fixed camper/patrol scripts.",
+      "PPO-Atk Gen2 hit 79.0% vs Camper, 92.5% vs Patrol, and 81.8% vs PPO-Def Gen3; PPO-Def Gen3 lifted def|pl from 0% to 63.0% vs Rush (25% vs Gen0, 10.6% vs Good).",
+      "Phase-2 Gate stays False overall because PPO-Def Gen3 vs Camper/Patrol against Good Scripted spans zero (+9.08% [-8.24%, +25.72%]).",
+      "Next: export real PPO-Atk/Def rollout JSONs for the Mirage Radar and benchmark in-sim ResidualGraphBelief vs ExactGraphHMM.",
     ],
-    metrics: ["In-sim Belief vs HMM", "Defuse & Retake Loop", "Adversarial Self-Play"],
+    metrics: ["env-v0.2.1 frozen", "Live Radar Viewer", "Phase-2 PASS: False"],
   },
   {
     id: "phase-3",
@@ -88,11 +88,11 @@ const ECO_NODES: EcoNode[] = [
     id: "mirage-pomdp",
     title: "mirage-tactical-pomdp",
     tag: "Ongoing Flagship · RL",
-    status: "Phase-1 PASS · Phase-2 Active",
+    status: "Phase-1 PASS · v0.2.1 League",
     tone: "accent",
     summary:
-      "2v2 offline tactical POMDP on 162 Mirage cells with exact HMM belief filter and CTDE PPO. Passing Phase-1 Gate now anchors ongoing Phase-2 self-play & in-sim belief experiments.",
-    feedsInto: "Active frontier uniting CS2 spatial observability and scratch PPO-Clip RL.",
+      "2v2 offline tactical POMDP on 162 Mirage cells with exact HMM belief, CTDE PPO, Phase-2 v0.2.1 retake league, and live HTML5 Canvas radar viewer.",
+    feedsInto: "Active frontier uniting CS2 spatial observability, scratch PPO-Clip RL, and live replay visualization.",
     repoUrl: "https://github.com/raaajjjjj/mirage-tactical-pomdp",
   },
   {
@@ -287,15 +287,26 @@ export function OngoingProjectMap() {
                   {activePhase.phase} · {activePhase.title}
                 </span>
               </div>
-              <a
-                href="https://github.com/raaajjjjj/mirage-tactical-pomdp"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
-              >
-                Open mirage-tactical-pomdp
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://raaajjjjj.github.io/mirage-tactical-pomdp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-tech inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-secondary)] hover:underline"
+                >
+                  Open Live Radar
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="https://github.com/raaajjjjj/mirage-tactical-pomdp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-tech inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+                >
+                  Open mirage-tactical-pomdp
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
               {activePhase.summary}

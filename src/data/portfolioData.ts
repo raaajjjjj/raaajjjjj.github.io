@@ -47,6 +47,8 @@ export interface PortfolioWork {
   architectureNodes?: ArchitectureNode[];
   artifacts?: WorkArtifact[];
   githubUrl?: string;
+  demoUrl?: string;
+  demoLabel?: string;
   doi?: string;
   doiUrl?: string;
   featured?: boolean;
@@ -244,23 +246,29 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     subtitle: "Pre-registered offline tactical RL benchmark on the 162-cell de_mirage navmesh",
     category: "Game AI & RL",
     period: "Dec 2026",
-    statusTag: "Phase-1 Gate PASS · env-v0.1.0",
+    statusTag: "Phase-1 PASS · Phase-2 v0.2.1 League",
     summary:
-      "Built a vectorized 2v2 partial-observability environment (vis_fov[162, 12, 162], 6,407 SPS) and an exact 162-cell adjacency HMM belief filter. Passed all pre-registered GATE.md criteria across 5 seeds × 500 held-out eval episodes per bot.",
-    stack: ["Python", "NumPy", "PyTorch", "Rust (awpy)", "CTDE PPO", "Exact HMM"],
+      "Built a vectorized 2v2 partial-observability environment (vis_fov[162, 12, 162], 6,407 SPS), exact 162-cell HMM belief filter, interactive HTML5 Canvas Mirage Radar, and Phase-2 env-v0.2.1 bomb/defuse anchored league.",
+    stack: ["Python", "NumPy", "PyTorch", "Rust (awpy)", "CTDE PPO", "Exact HMM", "HTML5 Canvas"],
     metrics: [
-      { label: "PPO-MLP (HMM)", value: "60.32%", note: "vs Camper · +53.76% over Rush" },
-      { label: "vs Patrol-and-Peek", value: "78.64%", note: "95% CI [68.04, 87.48]" },
-      { label: "Dry-Peek Deaths", value: "0.702", note: "vs 1.624 Rush (-56.8%)" },
-      { label: "PPO-Oracle Bound", value: "76.44%", note: "85.92% vs Patrol (+16.1/+7.3 pts)" },
+      { label: "Phase-1 HMM (v0.1)", value: "60.32%", note: "vs Camper · +53.76% over Rush" },
+      { label: "Atk Gen2 (v0.2.1)", value: "79.0%", note: "vs Camper · 92.5% vs Patrol" },
+      { label: "Def Gen3 Def|Pl", value: "63.0%", note: "vs Rush (0% -> 63%) · 25% vs Gen0" },
+      { label: "Phase-2 Gate", value: "False", note: "vs Good Scripted CIs span zero" },
     ],
     highlights: [
-      "Passed GATE.md across 5 training seeds and 20 disjoint eval configs: two-axis bootstrap 95% CIs of (PPO-MLP HMM minus Rush) sit cleanly above zero (+53.76% [+37.04, +69.44] vs Camper; +33.60% [+11.24, +55.68] vs Patrol).",
-      "Exact graph HMM reduced train-vs-eval overfitting gap (+31.01% vs +40.66% without HMM) and lifted held-out unseen aggressive-rusher robustness (53.36% vs 42.80%), though PPO-GRU (59.24%) did not outperform decayed-recency MLP at 350k steps.",
+      "Passed GATE.md (env-v0.1.0) across 5 seeds × 20 disjoint eval configs: PPO-MLP (HMM) beats Rush cleanly (+53.76% [+37.04, +69.44] vs Camper; +33.60% [+11.24, +55.68] vs Patrol) and cuts dry-peek deaths/rd 56.8% (0.702 vs 1.624).",
+      "Phase-2 league (env-v0.2.1, fuse=16, defuse=5, halfway checkpoint): PPO-Atk Gen2 reached 79.0% vs Camper, 92.5% vs Patrol, and 81.8% vs PPO-Def Gen3; PPO-Def Gen3 raised def|pl to 63.0% vs Rush (25% vs Gen0, 10.6% vs Good) and beat Camper/Patrol vs Gen0.",
+      "Shipped a zero-dependency interactive Mirage Radar web app (Fog of War, ExactGraphHMM / ResidualGraphBelief heatmap toggle, Cheating Oracle toggle, 29-tick env-v0.2.1 replay, and local Play 1 Round sandbox).",
     ],
     auditFinding:
-      "Documented both negative findings honestly: PPO-GRU trailed decayed-recency MLP at 350k steps, and all cautious PPO policies trailed Shortest-Path Rush against unseen aggressive_rusher bots (53.36% vs 78.44%).",
+      "Honest negative findings reported across both phases: Phase-2 PASS stays False because PPO-Def Gen3 vs Good Scripted CIs span zero (+9.08% [-8.24%, +25.72%] vs Camper), PPO-GRU trailed MLP at 350k steps in v0.1.0, and cautious policies trail Rush vs unseen aggressive_rusher.",
     artifacts: [
+      {
+        title: "Phase-2 League Round-Robin Cross-Play Matrix (env-v0.2.1)",
+        caption: "5 seeds × 500 held-out eval eps per matchup across Random, Rush, Good, PPO-Atk Gen0/Gen2, and PPO-Def Gen1/Gen3.",
+        src: "/artifacts/mirage_phase2_league.png",
+      },
       {
         title: "Phase-1 Gate Held-Out Win Rates & 5-Seed Learning Curves",
         caption: "5 seeds × 500 eval eps/seed on frozen env-v0.1.0 with two-axis seed × config 95% bootstrap CIs.",
@@ -268,6 +276,8 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
       },
     ],
     githubUrl: "https://github.com/raaajjjjj/mirage-tactical-pomdp",
+    demoUrl: "https://raaajjjjj.github.io/mirage-tactical-pomdp/",
+    demoLabel: "Live Radar",
     featured: true,
   },
   {
