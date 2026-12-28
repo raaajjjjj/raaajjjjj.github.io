@@ -130,13 +130,13 @@ const ECO_NODES: EcoNode[] = [
   },
   {
     id: "systems-stack",
-    title: "Hansida · SYNTRA · MTRIX",
-    tag: "Applied Systems",
-    status: "Live / Selected / Retired",
+    title: "NexusLink (Shady) · Hansida · SYNTRA",
+    tag: "Applied & Personal Systems",
+    status: "Active / Live / Selected",
     tone: "muted",
     summary:
-      "Production FastAPI + ONNX RAG WhatsApp bot (Hansida, 24/7 on Render), SIH 2026 5-agent landslide warning system (SYNTRA), and retired mtrix.store 3D React/Supabase store (~1 yr).",
-    feedsInto: "Full-stack deployment, async webhooks, deterministic safety gates & product iteration.",
+      "Local cross-device AI partner in Rust + Python + Kotlin (NexusLink / Shady), 24/7 FastAPI + ONNX RAG WhatsApp bot (Hansida), and SIH 2026 5-agent landslide warning backend (SYNTRA).",
+    feedsInto: "Cross-device QUIC/WSS security boundaries, async webhooks, deterministic safety gates & full-stack execution.",
     repoUrl: "https://github.com/raaajjjjj/Hansida",
   },
 ];

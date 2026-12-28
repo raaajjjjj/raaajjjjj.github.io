@@ -389,6 +389,72 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     githubUrl: "https://github.com/raaajjjjj/unity-mlagents-3dball",
   },
   {
+    id: "nexuslink-shady",
+    title: "NexusLink (Codename: Shady)",
+    subtitle: "Personal 100%-local cross-device AI partner uniting Rust QUIC/WSS transport, voiceprint gating & Kotlin Android companion",
+    category: "AI Systems & LLMs",
+    period: "Dec 2026",
+    statusTag: "Personal Project · Active Local Build",
+    summary:
+      "Built an encrypted local-first PC ↔ Android AI orchestrator pairing a Rust QUIC/WSS bridge, WeSpeaker ResNet34 neural voiceprint verification, Whisper STT, local Qwen3-30B-A3B reasoning, and a Jetpack Compose / OLED wave Android companion—zero cloud AI APIs required.",
+    stack: [
+      "Rust (QUIC / rustls)",
+      "Python (Async IPC)",
+      "Kotlin Android",
+      "ONNX (ResNet34 / Kokoro)",
+      "faster-whisper",
+      "Qwen3-30B-A3B + VL",
+      "SQLite + mDNS",
+    ],
+    metrics: [
+      { label: "Voiceprint Gate", value: "ResNet34", note: "256-dim ONNX cosine gate" },
+      { label: "Local LLM", value: "Qwen3 30B", note: "MoE (~3.3B active) + VL" },
+      { label: "Audio Pipeline", value: "24 kHz", note: "Pocket TTS + Kokoro Hindi" },
+      { label: "Security Tiers", value: "Tier 1 / 2", note: "Voice + BiometricPrompt" },
+    ],
+    highlights: [
+      "Engineered a Rust transport daemon (QUIC :7443, TLS 1.3 cert-pinned WSS :7446, mDNS LAN + Tailscale discovery, and reverse-RPC Ctrl API) communicating over loopback JSON-Lines IPC with an async Python brain.",
+      "Separated memory strictly at the boundary: only the orchestrator accesses personal SQLite context, while stateless OS/app/browser/dev workers execute explicit sanitized arguments.",
+      "Built a custom Kotlin OLED liquid-wave companion featuring screen-off AOD wake, lockscreen voice-only unlock gating, non-blocking async task pulses, and an Accessibility Draw-to-Discover vision overlay.",
+    ],
+    auditFinding:
+      "Strict security isolation: Tier-2 destructive/privileged actions require Android BiometricPrompt hardware approval, and filesystem/memory ingestors enforce blacklisted secret-path redaction.",
+    architectureTitle: "NexusLink (Shady) · Cross-Device Local AI Architecture",
+    architectureNodes: [
+      {
+        id: "android",
+        label: "Kotlin Android Companion (OLED Wave + AOD)",
+        sublabel: "Screen-off voice wake · Draw-to-Discover Accessibility overlay · Tier-2 BiometricPrompt",
+        tone: "sky",
+      },
+      {
+        id: "rust-bridge",
+        label: "core-rust Daemon (QUIC · TLS 1.3 WSS · mDNS)",
+        sublabel: "Cert-pinned encrypted transport, path-jailed file transfer & reverse-RPC proxy",
+        tone: "emerald",
+      },
+      {
+        id: "voice-gate",
+        label: "VoicePrintGate + Local ASR",
+        sublabel: "WeSpeaker voxceleb_resnet34.onnx speaker gating + faster-whisper multilingual STT",
+        tone: "amber",
+      },
+      {
+        id: "orchestrator",
+        label: "ShadyOrchestrator & Stateless Workers",
+        sublabel: "Context-holding Qwen3-30B-A3B + SQLite memory dispatching sandboxed PC/Phone workers",
+        tone: "accent",
+      },
+      {
+        id: "tts",
+        label: "24 kHz Streaming Speech (Pocket TTS / Kokoro)",
+        sublabel: "Low-latency sentence-streamed PCM16 synthesis + non-blocking long-task progress pulses",
+        tone: "sky",
+      },
+    ],
+    featured: true,
+  },
+  {
     id: "syntra",
     title: "SYNTRA: AI Landslide Early Warning System",
     subtitle: "Multi-agent XGBoost + FastAPI hazard triage with deterministic safety gate",
